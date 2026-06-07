@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IA Local — Guía para Empresas y PYMEs 2026 | CerveretaDev</title>
+  <meta name="description" content="Guía exhaustiva de infraestructura para IA local/cloud: AWS, RunPod, Vast.ai y hardware GPU. Comparativas de precios, VRAM y estrategias por tamaño de empresa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="IA Local — Guía para Empresas y PYMEs 2026">
+  <meta property="og:description" content="Comparativas de GPU cloud vs local: AWS, RunPod, Vast.ai. Precios reales, benchmarks y estrategias.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CerveretaDev">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-brand">cervereta<span>@</span>ia-local<span>:</span><span style="color:var(--color-accent)">~</span></div>
+    <a href="https://github.com/cervereta/ia-local-empresas" class="nav-link" target="_blank" rel="noopener">repo ↗</a>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <p class="hero-eyebrow">Junio 2026 · Guía Técnica</p>
+      <h1 class="hero-title">IA <em>Local</em> — Infraestructura para Empresas y PYMEs</h1>
+      <p class="hero-subtitle">Una guía con datos reales para decidir dónde ejecutar tus modelos: cloud, local o híbrido. Sin hype, sin métricas inventadas.</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-value">3-8×</span>
+          <span class="hero-stat-label">más barato RunPod vs AWS</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">6</span>
+          <span class="hero-stat-label">meses para amortizar RTX 4090</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">$0.22</span>
+          <span class="hero-stat-label">GPU cloud desde /hora</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BLOQUE 1: AWS -->
+  <section class="section" id="aws">
+    <div class="container">
+      <p class="section-tag">Bloque 1</p>
+      <h2 class="section-title">AWS — GPU Cloud para Grandes Empresas</h2>
+      <p class="section-text">Si ya operas en AWS y necesitas compliance enterprise, aquí están las opciones. Pero el precio es 3-5× superior a las alternativas.</p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Instancia</th>
+              <th>GPUs</th>
+              <th>VRAM Total</th>
+              <th>On-Demand/hr</th>
+              <th>Por GPU/hr</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>p4d.24xlarge</td>
+              <td>8× A100 40GB</td>
+              <td>320 GB</td>
+              <td>$32.77</td>
+              <td>$4.09</td>
+            </tr>
+            <tr>
+              <td>p4de.24xlarge</td>
+              <td>8× A100 80GB</td>
+              <td>640 GB</td>
+              <td>$40.96</td>
+              <td>$5.12</td>
+            </tr>
+            <tr>
+              <td class="highlight">p5.48xlarge</td>
+              <td class="highlight">8× H100 80GB</td>
+              <td class="highlight">640 GB</td>
+              <td class="highlight">$98.32</td>
+              <td class="highlight">$12.29</td>
+            </tr>
+            <tr>
+              <td>g6.xlarge</td>
+              <td>1× L4 24GB</td>
+              <td>24 GB</td>
+              <td class="price">$0.80</td>
+              <td class="price">$0.80</td>
+            </tr>
+            <tr>
+              <td>g5.xlarge</td>
+              <td>1× A10G 24GB</td>
+              <td>24 GB</td>
+              <td>$1.01</td>
+              <td>$1.01</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="section-text" style="margin-top:var(--space-md);">
+        <strong>Modelos de precio:</strong> On-Demand (precio completo) · Reserved 1 año (~40% desc.) · Reserved 3 años (~60-72% desc.) · Spot (60-90% desc., ~5% interrupción/hora pico)
+      </p>
+
+      <p class="section-text" style="margin-top:var(--space-md);">
+        <strong style="color:var(--color-green)">✅ Ventajas:</strong> SOC2, HIPAA, GDPR, PCI-DSS · SageMaker + Bedrock integrados · 30+ regiones · EFA networking 3,200 Gbps<br>
+        <strong style="color:var(--color-red)">❌ Inconvenientes:</strong> 3-5× más caro · Costes ocultos (EBS, data transfer, NAT Gateway) · Configuración compleja
+      </p>
+    </div>
+  </section>
+
+  <!-- BLOQUE 2: RunPod y Vast.ai -->
+  <section class="section" id="cloud-pymes">
+    <div class="container">
+      <p class="section-tag">Bloque 2</p>
+      <h2 class="section-title">RunPod y Vast.ai — GPU Cloud para PYMEs</h2>
+      <p class="section-text">La alternativa real a AWS. Precios 3-8× inferiores, provisioning en minutos, y facturación flexible sin compromiso.</p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>GPU</th>
+              <th>VRAM</th>
+              <th>Spot/hr</th>
+              <th>On-Demand/hr</th>
+              <th>Mensual Spot*</th>
+              <th>Anual Spot</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>RTX 3090</td>
+              <td>24 GB</td>
+              <td class="price">$0.22</td>
+              <td>$0.39</td>
+              <td>$160</td>
+              <td>$1,920</td>
+            </tr>
+            <tr>
+              <td>RTX 4090</td>
+              <td>24 GB</td>
+              <td class="price">$0.34</td>
+              <td>$0.60</td>
+              <td>$248</td>
+              <td>$2,976</td>
+            </tr>
+            <tr>
+              <td>RTX 5090</td>
+              <td>32 GB</td>
+              <td>$0.69</td>
+              <td>$1.22</td>
+              <td>$503</td>
+              <td>$6,036</td>
+            </tr>
+            <tr>
+              <td>L40</td>
+              <td>48 GB</td>
+              <td>$0.69</td>
+              <td>$1.22</td>
+              <td>$503</td>
+              <td>$6,036</td>
+            </tr>
+            <tr>
+              <td>L40S</td>
+              <td>48 GB</td>
+              <td>$0.79</td>
+              <td>$1.40</td>
+              <td>$577</td>
+              <td>$6,924</td>
+            </tr>
+            <tr>
+              <td class="highlight">A100 PCIe</td>
+              <td class="highlight">80 GB</td>
+              <td class="highlight">$1.19</td>
+              <td class="highlight">$2.10</td>
+              <td class="highlight">$869</td>
+              <td class="highlight">$10,425</td>
+            </tr>
+            <tr>
+              <td class="highlight">H100 PCIe</td>
+              <td class="highlight">80 GB</td>
+              <td class="highlight">$1.99</td>
+              <td class="highlight">$3.51</td>
+              <td class="highlight">$1,453</td>
+              <td class="highlight">$17,436</td>
+            </tr>
+            <tr>
+              <td>H100 SXM</td>
+              <td>80 GB</td>
+              <td>$2.69</td>
+              <td>$4.76</td>
+              <td>$1,964</td>
+              <td>$23,568</td>
+            </tr>
+            <tr>
+              <td>H200</td>
+              <td>141 GB</td>
+              <td>$3.59</td>
+              <td>$6.35</td>
+              <td>$2,621</td>
+              <td>$31,452</td>
+            </tr>
+            <tr>
+              <td>B200</td>
+              <td>192 GB</td>
+              <td>$5.98</td>
+              <td>$10.57</td>
+              <td>$4,366</td>
+              <td>$52,392</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-family:var(--font-mono); font-size:var(--text-xs); color:var(--color-text-dim); margin-top:var(--space-sm);">* 730 horas/mes · Precios RunPod spot, Marzo 2026</p>
+
+      <!-- Coste por tarea -->
+      <h3 style="font-family:var(--font-mono); font-size:var(--text-lg); margin-top:var(--space-2xl); margin-bottom:var(--space-md); color:var(--color-text);">Comparativa de coste por tarea</h3>
+
+      <p style="color:var(--color-text-muted); margin-bottom:var(--space-lg);">
+        <strong style="color:var(--color-text);">Fine-tuning modelo 7B (LoRA, 100K ejemplos):</strong><br>
+        A100 spot: 20h × $1.19 = <span style="color:var(--color-accent);">$23.80</span> &nbsp;|&nbsp; H100 spot: 6h × $1.99 = <span style="color:var(--color-green);">$11.94</span> &nbsp;— 50% más barato
+      </p>
+
+      <p style="color:var(--color-text-muted); margin-bottom:var(--space-lg);">
+        <strong style="color:var(--color-text);">Inferencia continua (5M tokens/día, modelo 70B):</strong><br>
+        3× A100 spot: $2,607/mes &nbsp;|&nbsp; 1× H100 spot: <span style="color:var(--color-green);">$1,453/mes</span> &nbsp;— 44% más barato
+      </p>
+
+      <!-- Vast.ai -->
+      <h3 style="font-family:var(--font-mono); font-size:var(--text-lg); margin-top:var(--space-2xl); margin-bottom:var(--space-md); color:var(--color-text);">Vast.ai — Marketplace P2P</h3>
+
+      <ul style="color:var(--color-text-muted); line-height:1.8; padding-left:var(--space-lg);">
+        <li>50-80% más barato que clouds tradicionales</li>
+        <li>40+ datacenters · 68+ tipos de GPU (RTX 3060 → B200)</li>
+        <li>Facturación <strong style="color:var(--color-text);">por segundo</strong>, sin mínimos ni redondeos</li>
+        <li>Modelos: On-Demand · Interruptible (spot) · Reserved</li>
+      </ul>
+
+      <p style="margin-top:var(--space-lg); color:var(--color-green); font-style:italic;">¿Por qué RunPod/Vast.ai? Costes 3-8× inferiores · Provisioning en 2-5 min · Docker nativo · $25 créditos gratis (RunPod) · Serverless: $0.01-0.30/M tokens</p>
+    </div>
+  </section>
+
+  <!-- BLOQUE 3: Hardware -->
+  <section class="section" id="hardware">
+    <div class="container">
+      <p class="section-tag">Bloque 3</p>
+      <h2 class="section-title">Hardware — GPUs, VRAM y Comparativa</h2>
+      <p class="section-text">Para quien quiere comprar, no alquilar. Comparativa de GPUs de consumo y data center, con requisitos de VRAM por modelo.</p>
+
+      <h3 style="font-family:var(--font-mono); font-size:var(--text-lg); margin-bottom:var(--space-md); color:var(--color-text);">GPUs de Consumo (Compra Directa)</h3>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>GPU</th>
+              <th>VRAM</th>
+              <th>Precio</th>
+              <th>Bandwidth</th>
+              <th>Mejor Para</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>RTX 3090</td>
+              <td>24 GB</td>
+              <td class="price">~$800-1000</td>
+              <td>936 GB/s</td>
+              <td>Inferencia 7B-13B</td>
+            </tr>
+            <tr>
+              <td>RTX 4090</td>
+              <td>24 GB</td>
+              <td>~$1,800</td>
+              <td>1,008 GB/s</td>
+              <td>Inferencia 7B-13B + fine-tuning</td>
+            </tr>
+            <tr>
+              <td class="highlight">RTX 5090</td>
+              <td class="highlight">32 GB</td>
+              <td class="highlight">~$1,999</td>
+              <td class="highlight">1,792 GB/s</td>
+              <td class="highlight">Inferencia 7B-32B, mejor P/P</td>
+            </tr>
+            <tr>
+              <td>RTX PRO 6000</td>
+              <td>96 GB</td>
+              <td>~$6,000</td>
+              <td>960 GB/s</td>
+              <td>Inferencia 70B cuantizado</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="font-family:var(--font-mono); font-size:var(--text-lg); margin-top:var(--space-2xl); margin-bottom:var(--space-md); color:var(--color-text);">RTX 4090 vs A100 vs H100 — IA Local</h3>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Métrica</th>
+              <th>RTX 4090</th>
+              <th>A100 80GB</th>
+              <th>H100 80GB</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>VRAM</td>
+              <td>24 GB</td>
+              <td>80 GB</td>
+              <td>80 GB</td>
+            </tr>
+            <tr>
+              <td>Bandwidth</td>
+              <td>1,008 GB/s</td>
+              <td>1,935 GB/s</td>
+              <td class="highlight">3,350 GB/s</td>
+            </tr>
+            <tr>
+              <td>Tokens/s (7B)</td>
+              <td>132 tok/s</td>
+              <td>280 tok/s</td>
+              <td class="highlight">850 tok/s</td>
+            </tr>
+            <tr>
+              <td>Precio compra</td>
+              <td class="price">$1,800</td>
+              <td>$15,000+</td>
+              <td>$30,000+</td>
+            </tr>
+            <tr>
+              <td>Coste cloud/hr</td>
+              <td class="price">$0.34 (spot)</td>
+              <td>$1.19 (spot)</td>
+              <td>$1.99 (spot)</td>
+            </tr>
+            <tr>
+              <td>ROI cloud vs compra</td>
+              <td class="price">~6 meses uso continuo</td>
+              <td>N/A (solo cloud)</td>
+              <td>N/A (solo cloud)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="font-family:var(--font-mono); font-size:var(--text-lg); margin-top:var(--space-2xl); margin-bottom:var(--space-md); color:var(--color-text);">VRAM Necesaria por Modelo</h3>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Modelo</th>
+              <th>Parámetros</th>
+              <th>VRAM FP16</th>
+              <th>VRAM 4-bit</th>
+              <th>VRAM 8-bit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>LLaMA 3 8B</td>
+              <td>8B</td>
+              <td>16 GB</td>
+              <td class="price">6 GB</td>
+              <td>9 GB</td>
+            </tr>
+            <tr>
+              <td>Mistral 7B</td>
+              <td>7B</td>
+              <td>14 GB</td>
+              <td class="price">5 GB</td>
+              <td>8 GB</td>
+            </tr>
+            <tr>
+              <td>Mixtral 8×7B</td>
+              <td>47B</td>
+              <td>94 GB</td>
+              <td>28 GB</td>
+              <td>50 GB</td>
+            </tr>
+            <tr>
+              <td>LLaMA 3 70B</td>
+              <td>70B</td>
+              <td>140 GB</td>
+              <td>40 GB</td>
+              <td>75 GB</td>
+            </tr>
+            <tr>
+              <td>DeepSeek V3</td>
+              <td>236B (37B activos)</td>
+              <td>74 GB activos</td>
+              <td class="price">22 GB</td>
+              <td>40 GB</td>
+            </tr>
+            <tr>
+              <td>LLaMA 3 405B</td>
+              <td>405B</td>
+              <td>810 GB</td>
+              <td>230 GB</td>
+              <td>420 GB</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTRATEGIA -->
+  <section class="section" id="estrategia">
+    <div class="container">
+      <p class="section-tag">Estrategia</p>
+      <h2 class="section-title">Qué usar según tu tamaño</h2>
+      <p class="section-text">No hay una respuesta única. Depende de presupuesto, compliance y carga de trabajo.</p>
+
+      <div class="reco-grid">
+        <div class="reco-card">
+          <p class="reco-card-tag">🏢 Gran Empresa</p>
+          <p class="reco-card-title">AWS Reserved + RunPod experimentación</p>
+          <p class="reco-card-reco">AWS Reserved (p4d/p5) + SageMaker para producción</p>
+          <p class="reco-card-budget">$50K-$500K+/año</p>
+          <p class="reco-card-priority">Prioridad: Compliance, SLA, integración enterprise</p>
+          <p class="reco-card-hybrid">Híbrido ideal: AWS producción + RunPod spot experimentación</p>
+        </div>
+
+        <div class="reco-card">
+          <p class="reco-card-tag">🏭 PYME</p>
+          <p class="reco-card-title">RunPod On-Demand + Serverless</p>
+          <p class="reco-card-reco">RunPod para producción + Vast.ai batch processing</p>
+          <p class="reco-card-budget">$5K-$50K/año</p>
+          <p class="reco-card-priority">Prioridad: Coste-efectividad, facilidad de uso</p>
+          <p class="reco-card-hybrid">Híbrido ideal: RunPod workloads + Vast.ai batch barato</p>
+        </div>
+
+        <div class="reco-card">
+          <p class="reco-card-tag">🧑‍💻 Startup / Freelance</p>
+          <p class="reco-card-title">RTX 4090/5090 local + cloud para picos</p>
+          <p class="reco-card-reco">GPU local para día a día + cloud spot para entrenamiento</p>
+          <p class="reco-card-budget">$1K-$5K inicial + $100-500/mes cloud</p>
+          <p class="reco-card-priority">Prioridad: Máximo rendimiento por euro</p>
+          <p class="reco-card-hybrid">Híbrido ideal: GPU local desarrollo + cloud spot entrenamiento</p>
+        </div>
+
+        <div class="reco-card">
+          <p class="reco-card-tag">🎓 Investigador</p>
+          <p class="reco-card-title">Vast.ai RTX 3090/4090</p>
+          <p class="reco-card-reco">Vast.ai $0.22-0.34/hr + créditos gratis RunPod</p>
+          <p class="reco-card-budget">$50-200/mes</p>
+          <p class="reco-card-priority">Prioridad: Coste mínimo, flexibilidad</p>
+          <p class="reco-card-hybrid">Híbrido ideal: Créditos RunPod ($25) + Colab prototipado</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCLUSIONES -->
+  <section class="section" id="conclusiones">
+    <div class="container">
+      <p class="section-tag">Conclusiones</p>
+      <h2 class="section-title">6 cosas que deberías saber</h2>
+
+      <ol class="conclusions-list">
+        <li><span><strong>H100 spot suele ser más barato que A100</strong> en coste por tarea, pese a costar más por hora. 3× más rápido compensa el premium del 67%.</span></li>
+        <li><span><strong>RTX 4090 local se amortiza en ~6 meses</strong> de uso continuo vs alquilar en cloud.</span></li>
+        <li><span><strong>Vast.ai es el más barato</strong> para GPUs de consumo — 50-80% menos que clouds tradicionales.</span></li>
+        <li><span><strong>RunPod es el punto dulce para PYMEs:</strong> buenos precios + serverless + sin compromiso.</span></li>
+        <li><span><strong>AWS solo vale la pena si necesitas compliance enterprise</strong> o ya tienes infraestructura montada.</span></li>
+        <li><span><strong>Para modelos 7B-13B:</strong> RTX 4090/5090 suficiente en local. <strong>Para 70B+:</strong> H100 cloud.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-statement">
+        Construido con datos reales de <a href="https://aws.amazon.com/ec2/pricing/on-demand/" target="_blank" rel="noopener">AWS</a>,
+        <a href="https://www.runpod.io/pricing" target="_blank" rel="noopener">RunPod</a>,
+        <a href="https://vast.ai/" target="_blank" rel="noopener">Vast.ai</a>,
+        benchmarks de SLYD/LocalAIMaster, y DeployBase.<br>
+        Junio 2026 · <a href="https://cerveretadev.es">CerveretaDev</a>
+      </p>
+      <p class="footer-source">Sin afiliación con ninguna de las plataformas mencionadas.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
